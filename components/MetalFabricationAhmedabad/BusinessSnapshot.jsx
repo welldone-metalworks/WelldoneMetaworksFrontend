@@ -1,85 +1,45 @@
-import {
-  Building2,
-  MapPin,
-  Ruler,
-  Wrench,
-} from "lucide-react";
+import { Clock, Hammer, MapPin, Phone, Ruler } from "lucide-react";
+import TrackedLink from "./TrackedLink";
+import { BUSINESS, TEL_HREF } from "./content";
+import { CONTAINER, FOCUS } from "./ui";
 
-const items = [
-  {
-    icon: Building2,
-    eyebrow: "Material",
-    title: "Mild Steel (MS)",
-    description:
-      "Our fabrication work is focused on mild-steel requirements.",
-  },
-  {
-    icon: MapPin,
-    eyebrow: "Service Area",
-    title: "Ahmedabad & Gandhinagar",
-    description:
-      "Serving suitable residential, commercial and outdoor fabrication requirements.",
-  },
-  {
-    icon: Ruler,
-    eyebrow: "Planning",
-    title: "Site Measurement",
-    description:
-      "Measurement support is available where the project requires it.",
-  },
-  {
-    icon: Wrench,
-    eyebrow: "Execution",
-    title: "Installation Support",
-    description:
-      "Suitable fabricated works can be supported through on-site installation.",
-  },
+/** Verified business facts only (see BUSINESS_STRATEGY.md). */
+const ITEMS = [
+  { icon: Hammer, title: "Mild steel (MS) fabrication", text: "Custom fabrication in mild steel only" },
+  { icon: Ruler, title: "Measurement & installation", text: "On site, for suitable projects" },
+  { icon: MapPin, title: "Ahmedabad & Gandhinagar", text: "Homes, businesses and industry" },
+  { icon: Clock, title: "Office hours", text: BUSINESS.officeHours },
 ];
 
 export default function BusinessSnapshot() {
   return (
-    <section className="relative border-b border-[var(--wm-border-light)] bg-white py-7">
-      <div className="wm-container">
-        <div className="grid overflow-hidden rounded-2xl border border-[var(--wm-border)] bg-[var(--wm-surface-soft)] sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <div
-                key={item.title}
-                className={`group p-6 transition duration-300 hover:bg-white ${
-                  index !== items.length - 1
-                    ? "border-b border-[var(--wm-border)] lg:border-b-0 lg:border-r"
-                    : ""
-                } ${
-                  index === 1
-                    ? "sm:border-r-0 lg:border-r"
-                    : ""
-                }`}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--wm-surface-icon)] text-[var(--wm-primary)] transition duration-300 group-hover:bg-[var(--wm-primary)] group-hover:text-white">
-                    <Icon size={20} strokeWidth={1.8} />
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[var(--wm-primary)]">
-                      {item.eyebrow}
-                    </p>
-
-                    <h2 className="mt-1 text-sm font-extrabold text-[var(--wm-heading)]">
-                      {item.title}
-                    </h2>
-
-                    <p className="mt-1.5 text-xs leading-5 text-[var(--wm-muted)]">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+    <section aria-label="Business overview" className="border-y border-wm-border bg-wm-surface-blue">
+      <div className={CONTAINER}>
+        <ul className="grid grid-cols-1 divide-y divide-wm-border-blue sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x">
+          {ITEMS.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex items-center gap-4 py-5 sm:py-6 lg:px-6 lg:first:pl-0">
+              <Icon size={24} strokeWidth={1.75} className="shrink-0 text-wm-primary-dark" aria-hidden="true" />
+              <div>
+                <p className="font-bold text-wm-heading">{title}</p>
+                <p className="text-sm text-wm-body">{text}</p>
               </div>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+          <li className="flex items-center gap-4 py-5 sm:py-6 lg:px-6 lg:pr-0">
+            <Phone size={24} strokeWidth={1.75} className="shrink-0 text-wm-primary-dark" aria-hidden="true" />
+            <div>
+              <p className="font-bold text-wm-heading">Call or WhatsApp</p>
+              <TrackedLink
+                href={TEL_HREF}
+                event="phone_click"
+                params={{ click_location: "business_snapshot" }}
+                className={`${FOCUS} rounded-sm text-sm font-semibold text-wm-primary-dark hover:underline`}
+              >
+                {BUSINESS.phoneDisplay}
+              </TrackedLink>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   );
