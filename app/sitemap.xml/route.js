@@ -99,6 +99,13 @@ export async function GET() {
     "/services/welding-installation/installation",
 
     // ========================================================
+    // LANDING PAGES
+    // Absolute URL: matches the page canonical (www host; apex redirects).
+    // ========================================================
+
+    "https://www.welldone-metalworks.in/metal-fabrication-ahmedabad",
+
+    // ========================================================
     // LEGAL
     // ========================================================
 
@@ -111,9 +118,9 @@ export async function GET() {
 ${urls
   .map(
     (url) => `  <url>
-    <loc>${baseUrl}${url}</loc>
+    <loc>${url.startsWith("https://") ? url : `${baseUrl}${url}`}</loc>
     <changefreq>weekly</changefreq>
-    <priority>${url === "" ? "1.0" : url.startsWith("/services") ? "0.8" : "0.6"}</priority>
+    <priority>${url === "" ? "1.0" : url.startsWith("/services") || url.startsWith("https://") ? "0.8" : "0.6"}</priority>
   </url>`
   )
   .join("\n")}

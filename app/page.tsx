@@ -1,5 +1,5 @@
 // Happy Diwali 
-// Labh Pacham Subh Mahurat 
+// Labh Pacham Subh Mahurat    
 
 
 import Home from "../pages-ui/Home";
