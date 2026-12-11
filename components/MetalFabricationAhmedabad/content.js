@@ -46,7 +46,7 @@ export const IMAGES = {
     height: 260,
   },
   why: {
-    src: `${IMG}/workshop.jpeg`,
+    src: `${IMG}/workshop_image.jpeg`,
     alt: "Fabricator welding mild steel frames in the Welldone Metalworks workshop",
     width: 730,
     height: 912,
