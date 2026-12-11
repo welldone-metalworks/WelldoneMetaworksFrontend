@@ -28,6 +28,7 @@ export default function FabricationServices() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-(--wm-radius-md) bg-wm-surface-blue">
                 <Image
                   src={service.image}
+                  unoptimized
                   alt={service.alt}
                   fill
                   sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"

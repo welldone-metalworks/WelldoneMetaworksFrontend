@@ -36,6 +36,7 @@ export default function ProjectShowcase() {
               <figure className="absolute inset-0 m-0">
                 <Image
                   src={p.image}
+                  unoptimized
                   alt={p.alt}
                   fill
                   sizes={

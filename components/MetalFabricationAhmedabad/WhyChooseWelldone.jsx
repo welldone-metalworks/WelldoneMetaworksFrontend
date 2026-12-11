@@ -22,6 +22,7 @@ export default function WhyChooseWelldone() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-(--wm-radius-lg) bg-wm-surface-blue sm:aspect-[5/4] lg:aspect-[4/5]">
             <Image
               src={IMAGES.why.src}
+              unoptimized
               alt={IMAGES.why.alt}
               fill
               sizes="(min-width: 1024px) 480px, 100vw"

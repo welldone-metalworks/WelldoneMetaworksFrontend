@@ -61,7 +61,7 @@ export const SERVICES = [
     description:
       "Mild steel frames, mezzanines and support structures fabricated to your drawings and site dimensions.",
     href: "/services/structural-fabrication",
-    image: `${IMG}/structural_fabrication.png`,
+    image: `${IMG}/structural_fabrication.webp`,
     alt: "Mild steel mezzanine frame with beams and columns",
   },
   {
@@ -70,7 +70,7 @@ export const SERVICES = [
     description:
       "Steel framing and fabricated components for commercial and industrial spaces, planned around the use of the site.",
     href: "/services/industrial-fabrication",
-    image: `${IMG}/Industrial_fabrication.png`,
+    image: `${IMG}/Industrial_fabrication.webp`,
     alt: "Steel frame structure being inspected inside a commercial interior",
   },
   {

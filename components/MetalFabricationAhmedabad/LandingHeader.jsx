@@ -22,6 +22,7 @@ export default function LandingHeader() {
         >
           <Image
             src={IMAGES.logo.src}
+            unoptimized
             alt=""
             width={IMAGES.logo.width}
             height={IMAGES.logo.height}

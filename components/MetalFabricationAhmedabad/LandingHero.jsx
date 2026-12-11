@@ -78,6 +78,7 @@ export default function LandingHero() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-(--wm-radius-lg) bg-wm-surface-blue shadow-(--wm-shadow-lg) lg:aspect-[6/5]">
             <Image
               src={IMAGES.hero.src}
+              unoptimized
               alt={IMAGES.hero.alt}
               fill
               preload
