@@ -4,7 +4,7 @@
  * Do not add ratings, project counts, years in business, certifications or
  * testimonials here unless the business has verified them.
  */
-
+// Images are stored in the public folder so they can be used in meta tags and Open Graph images.
 const IMG = "/landing/metal-fabrication-ahmedabad";
 
 export const SITE_URL = "https://www.welldone-metalworks.in";
@@ -46,7 +46,7 @@ export const IMAGES = {
     height: 260,
   },
   why: {
-    src: `${IMG}/workshop.jpeg`,
+    src: `${IMG}/workshop_image.jpeg`,
     alt: "Fabricator welding mild steel frames in the Welldone Metalworks workshop",
     width: 730,
     height: 912,
